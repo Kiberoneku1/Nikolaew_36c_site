@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Люблю арбузы</title>
+    <link rel = "stylesheet" href = "{{ url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <h1>Мой первый сайт с мозгами</h1>
+    <p>Сегодня научимся отправлять данные на сервер и получать ответ</p>
+    <form method = "post">
+        <label for = "message">Напиши как ты себя чувствуешь:</label><br>
+        <textarea id = "message" name = "message" rows = "4" cols = "50"
+                  placeholder="Скажи арбуз">{{user_text}}</textarea><br>
+        <button type = "submit">Отправить</button>
+    </form>
+
+{% if recommendation %}
+    <div class="result">
+        <h3>Рекомендация:</h3>
+        <p>Рекомендация:{{recommendation}}</p>
+        <p>sentiment_analyzer:{{result}}</p>
+        <p>text-generation: {{result}}</p>
+    </div>
+{% endif %}
+</body>
+</html>
